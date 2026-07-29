@@ -8,12 +8,13 @@ interface ChatRequestBody {
   apiKey?: string;
 }
 
+const GITHUB_MODELS_URL = "https://models.inference.ai.azure.com/chat/completions";
+
 /**
- * Server-side proxy for the Copilot / OpenAI-compatible chat completion API.
- *
- * The API key is read from the request body (user-provided in Settings) or
- * falls back to the COPILOT_API_KEY environment variable, so it never has
- * to be shipped to the client bundle.
+ * Server-side proxy for the GitHub Models chat completions API
+ * (models.inference.ai.azure.com). The token is read from the request body
+ * (user-provided in Settings) or falls back to the GITHUB_TOKEN environment
+ * variable, so it never has to be shipped to the client bundle.
  */
 export async function POST(req: NextRequest) {
   let body: ChatRequestBody;
@@ -23,16 +24,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const apiKey = body.apiKey || process.env.COPILOT_API_KEY;
-  const apiUrl =
-    process.env.COPILOT_API_URL ||
-    "https://api.githubcopilot.com/chat/completions";
+  const token = body.apiKey || process.env.GITHUB_TOKEN;
 
-  if (!apiKey) {
+  if (!token) {
     return NextResponse.json(
       {
         error:
-          "No API key configured. Add COPILOT_API_KEY to .env.local or enter one in Settings.",
+          "No GitHub token configured. Add GITHUB_TOKEN to .env.local or enter one in Settings.",
       },
       { status: 401 }
     );
@@ -44,14 +42,15 @@ export async function POST(req: NextRequest) {
   ];
 
   try {
-    const upstream = await fetch(apiUrl, {
+    const authHeader = "Bearer " + token;
+    const upstream = await fetch(GITHUB_MODELS_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-        "Copilot-Integration-Id": "vscode-chat",
+        Authorization: authHeader,
       },
       body: JSON.stringify({
+        model: "gpt-4o",
         messages,
         stream: false,
       }),
@@ -69,7 +68,7 @@ export async function POST(req: NextRequest) {
     const reply =
       data?.choices?.[0]?.message?.content ??
       data?.choices?.[0]?.text ??
-      "Sorry, I didn't get a response from Copilot.";
+      "Sorry, I didn't get a response from GitHub Models.";
 
     return NextResponse.json({ reply });
   } catch (err) {
@@ -78,7 +77,7 @@ export async function POST(req: NextRequest) {
         error:
           err instanceof Error
             ? err.message
-            : "Failed to reach Copilot API.",
+            : "Failed to reach GitHub Models API.",
       },
       { status: 502 }
     );

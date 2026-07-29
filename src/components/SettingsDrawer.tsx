@@ -150,7 +150,7 @@ export default function SettingsDrawer({
           {/* API key */}
           <section>
             <h3 className="mb-2 text-sm font-medium text-white/80">
-              Copilot API key
+              GitHub token
             </h3>
             <input
               type="password"
@@ -161,7 +161,7 @@ export default function SettingsDrawer({
             />
             <p className="mt-1 text-xs text-white/40">
               Stored locally in your browser. Alternatively set{" "}
-              <code className="rounded bg-white/10 px-1">COPILOT_API_KEY</code>{" "}
+              <code className="rounded bg-white/10 px-1">GITHUB_TOKEN</code>{" "}
               in <code className="rounded bg-white/10 px-1">.env.local</code>.
             </p>
           </section>

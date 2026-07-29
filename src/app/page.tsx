@@ -127,8 +127,8 @@ export default function HomePage() {
 
       {!settings.apiKey && (
         <div className="border-b border-[#d2a8ff]/30 bg-[#d2a8ff]/10 px-6 py-2 text-center text-xs text-[#d2a8ff]">
-          No Copilot API key configured in Settings. The app will try{" "}
-          <code className="rounded bg-white/10 px-1">COPILOT_API_KEY</code>{" "}
+          No GitHub token configured in Settings. The app will try{" "}
+          <code className="rounded bg-white/10 px-1">GITHUB_TOKEN</code>{" "}
           from <code className="rounded bg-white/10 px-1">.env.local</code>{" "}
           instead — add one in{" "}
           <button
