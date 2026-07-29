@@ -40,7 +40,7 @@ _Add screenshots of the setup and conversation screens here._
 
 ```bash
 npm install
-cp .env.example .env.local   # then add your Copilot API key
+cp .env.example .env.local   # then add your GitHub token
 npm run dev
 ```
 
@@ -48,23 +48,20 @@ Open [http://localhost:3000](http://localhost:3000). You'll be prompted to
 pick an avatar at `/setup` the first time, then land on the main conversation
 screen at `/`.
 
-The app works even without an API key: voice input/output, avatar animations,
+The app works even without a token: voice input/output, avatar animations,
 and the UI are fully functional — you'll just see a banner explaining that a
-key is needed for Copilot to reply.
+token is needed for the assistant to reply.
 
-## Configuring the Copilot API key
+## Configuring the GitHub token
 
-Two ways to provide a key, either works:
+Two ways to provide a token, either works:
 
 1. **Server-side (recommended):** copy `.env.example` to `.env.local` and set
-   `COPILOT_API_KEY`. This keeps the key out of the browser entirely.
+   `GITHUB_TOKEN`. This keeps the token out of the browser entirely.
 2. **Client-side (per-browser):** open the Settings drawer (⚙️) and paste a
-   key into the "Copilot API key" field. It's stored in `localStorage` and
+   token into the "GitHub token" field. It's stored in `localStorage` and
    sent with each request to the local `/api/chat` proxy, which forwards it
-   upstream.
-
-You can also override the upstream endpoint with `COPILOT_API_URL` if you
-want to point this app at a different OpenAI-compatible chat completions API.
+   to the [GitHub Models](https://models.inference.ai.azure.com) API.
 
 ## Avatar Styles
 

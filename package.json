@@ -9,7 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@copilot-extensions/preview-sdk": "^5.0.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "next": "16.3.0-preview.7",

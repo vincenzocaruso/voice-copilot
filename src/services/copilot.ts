@@ -1,7 +1,8 @@
 /**
  * CopilotService handles communication with the server-side /api/chat
- * proxy, which in turn talks to the Copilot (or OpenAI-compatible) API.
- * Keeping the API key server-side avoids exposing it to the browser.
+ * proxy, which in turn talks to the GitHub Models API
+ * (models.inference.ai.azure.com). Keeping the GitHub token server-side
+ * avoids exposing it to the browser.
  */
 
 import type { ChatMessage } from "@/types";
