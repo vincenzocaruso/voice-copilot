@@ -64,6 +64,7 @@ export class VoiceService {
   private analyserFrame: number | null = null;
   private audioContext: AudioContext | null = null;
   private mediaStream: MediaStream | null = null;
+  private speechAnalyser: AnalyserNode | null = null;
 
   constructor(callbacks: VoiceServiceCallbacks = {}) {
     this.callbacks = callbacks;
@@ -98,6 +99,20 @@ export class VoiceService {
 
   get isListening(): boolean {
     return this.listening;
+  }
+
+  /**
+   * Returns a live `AnalyserNode` for the current TTS audio output, if one
+   * is available. The browser's built-in `speechSynthesis` API renders
+   * audio outside of the Web Audio graph, so there is no standard way to
+   * capture it into an `AnalyserNode` — this always returns `null` for now.
+   * The getter exists so that avatar components can already be wired up
+   * to real audio-driven lip sync; swapping in a Web Audio-based TTS
+   * backend (e.g. an `<audio>`/`AudioBufferSourceNode` pipeline) only
+   * requires populating `this.speechAnalyser` here.
+   */
+  getSpeechAnalyser(): AnalyserNode | null {
+    return this.speechAnalyser;
   }
 
   private attachRecognitionHandlers() {

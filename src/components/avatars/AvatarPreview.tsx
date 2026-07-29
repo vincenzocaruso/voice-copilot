@@ -10,6 +10,8 @@ interface AvatarPreviewProps {
   style: AvatarStyle;
   state?: AvatarState;
   volume?: number;
+  /** Live Web Audio analyser for the current TTS output, if available. */
+  audioAnalyser?: AnalyserNode | null;
 }
 
 /**
@@ -20,6 +22,7 @@ export default function AvatarPreview({
   style,
   state = "idle",
   volume = 0,
+  audioAnalyser = null,
 }: AvatarPreviewProps) {
   switch (style) {
     case "waveform":
@@ -29,7 +32,9 @@ export default function AvatarPreview({
     case "3d":
       return <Avatar3D state={state} volume={volume} />;
     case "realistic":
-      return <RealisticAvatar state={state} volume={volume} />;
+      return (
+        <RealisticAvatar state={state} volume={volume} audioAnalyser={audioAnalyser} />
+      );
     default:
       return null;
   }

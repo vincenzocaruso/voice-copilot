@@ -24,6 +24,7 @@ export default function HomePage() {
     transcript,
     interimTranscript,
     voices,
+    audioAnalyser,
     startListening,
     stopListening,
     speak,
@@ -150,7 +151,12 @@ export default function HomePage() {
 
       {/* Avatar area (~60% of viewport) */}
       <section className="flex h-[55vh] min-h-[320px] items-center justify-center border-b border-white/10 bg-gradient-to-b from-[#161b22] to-[#0d1117]">
-        <AvatarPreview style={settings.avatar} state={avatarState} volume={volume} />
+        <AvatarPreview
+          style={settings.avatar}
+          state={avatarState}
+          volume={volume}
+          audioAnalyser={audioAnalyser}
+        />
       </section>
 
       {/* Conversation transcript */}

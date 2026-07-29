@@ -30,8 +30,8 @@ export const AVATAR_OPTIONS: AvatarOption[] = [
   },
   {
     id: "realistic",
-    name: "Realistic (Coming Soon)",
-    description: "A photorealistic talking head. Full animation coming soon.",
+    name: "Realistic",
+    description: "A photorealistic talking head with real-time lip sync.",
   },
 ];
 

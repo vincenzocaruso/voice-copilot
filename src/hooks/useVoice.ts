@@ -18,6 +18,7 @@ export function useVoice({ settings }: UseVoiceOptions) {
   const [interimTranscript, setInterimTranscript] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [audioAnalyser, setAudioAnalyser] = useState<AnalyserNode | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -85,6 +86,9 @@ export function useVoice({ settings }: UseVoiceOptions) {
           onEnd?.();
         },
       });
+      // Refresh the analyser reference in case a future TTS backend
+      // populates it once playback starts.
+      setAudioAnalyser(serviceRef.current?.getSpeechAnalyser() ?? null);
     },
     [settings]
   );
@@ -108,6 +112,7 @@ export function useVoice({ settings }: UseVoiceOptions) {
     interimTranscript,
     error,
     voices,
+    audioAnalyser,
     startListening,
     stopListening,
     speak,
